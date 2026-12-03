@@ -393,9 +393,55 @@ document.querySelectorAll('[data-practice]').forEach((btn) => {
   });
 });
 
+const LEGAL_DOCS = {
+  privacy: {
+    eyebrow: 'Legal Notice • Data Protection',
+    title: 'Privacy Policy',
+    paragraphs: [
+      'Jawa & Jawa, Advocates & Solicitors respects the privacy of visitors to this website. This website operates strictly as an informational resource and does not use invasive tracking cookies or sell visitor information.',
+      'When you voluntarily contact our chambers via WhatsApp (+91 9034680524 / +91 9896124668), telephone, or email (Jawaandjawaadvocates@gmail.com), any contact particulars or brief matter summary you provide are used solely for conflict screening, responding to your consultation request, and coordinating appointments.'
+    ],
+    sections: [
+      {
+        heading: 'Key Privacy Practices',
+        items: [
+          'Do not transmit confidential, privileged, or sensitive case records until conflict checks are completed and a formal engagement is confirmed.',
+          'Information shared during a preliminary inquiry is retained only as reasonably required to manage communication or statutory record-keeping under Indian law.',
+          'You may request correction or deletion of preliminary contact details by writing to Jawaandjawaadvocates@gmail.com.'
+        ]
+      }
+    ]
+  },
+  terms: {
+    eyebrow: 'Legal Notice • Website Governance',
+    title: 'Terms of Use',
+    paragraphs: [
+      'By accessing and using this website of Jawa & Jawa, Advocates & Solicitors, you agree to the following terms governed by the laws of the Republic of India and the rules of the Bar Council of India.',
+      'All content, practice summaries, and informational legal updates on this website are provided strictly for general awareness and must not be relied upon as legal advice or as a substitute for formal counsel.'
+    ],
+    sections: [
+      {
+        heading: 'Conditions of Use',
+        items: [
+          'Accessing this website or contacting the chambers through listed links does not create an advocate-client relationship.',
+          'All text, brand marks, and materials on this website are the intellectual property of Jawa & Jawa, Advocates & Solicitors and may not be reproduced for commercial or promotional use without prior written consent.',
+          'Any disputes arising out of access to or use of this website shall be subject to the exclusive jurisdiction of competent courts in India.'
+        ]
+      }
+    ]
+  }
+};
+
 document.querySelectorAll('[data-insight]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const data = INSIGHT_DETAILS[btn.dataset.insight];
+    if (data) renderDialogContent(data, false);
+  });
+});
+
+document.querySelectorAll('[data-legal]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const data = LEGAL_DOCS[btn.dataset.legal];
     if (data) renderDialogContent(data, false);
   });
 });
@@ -499,6 +545,244 @@ filterButtons.forEach((btn) => {
     });
   });
 });
+
+/* ==========================================================================
+   4. Accessible Hero Carousel (Scroll Snap + Looping + Status Announcements)
+   ========================================================================== */
+function initCarousel(carousel) {
+  const track = carousel.querySelector('.carousel-track');
+  const prevBtn = carousel.querySelector('[data-direction="previous"]');
+  const nextBtn = carousel.querySelector('[data-direction="next"]');
+  const markersNav = carousel.querySelector('.carousel-markers');
+  const statusEl = carousel.querySelector('.carousel-status');
+  if (!track || !markersNav) return;
+
+  const slides = Array.from(track.children);
+  const count = slides.length;
+  if (count === 0) return;
+
+  const canLoop = count >= 3;
+  if (canLoop && !CSS.supports('order: sibling-count()')) {
+    track.style.setProperty('--children-count', String(count));
+  }
+
+  // Build marker buttons from slide metadata
+  const markers = slides.map((slide, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', slide.dataset.markerName || `Go to slide ${idx + 1}`);
+    markersNav.appendChild(btn);
+    return btn;
+  });
+
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let current = 0;
+  let lastSettled = 0;
+  let pendingTarget = null;
+  let queuedDirection = 0;
+  let ignoreSettleAt = null;
+  let isCompensating = false;
+  let rafScrollId = 0;
+  let debounceTimer = 0;
+  let userInitiated = false;
+
+  const getVisualOrder = () => {
+    return slides
+      .map((el, domIndex) => ({
+        domIndex,
+        el,
+        order: Number(getComputedStyle(el).order) || 0
+      }))
+      .sort((a, b) => a.order - b.order || a.domIndex - b.domIndex);
+  };
+
+  const getNearestDomIndex = () => {
+    const trackCenter = track.scrollLeft + track.clientWidth / 2;
+    let bestIndex = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < slides.length; i += 1) {
+      const slideCenter = slides[i].offsetLeft + slides[i].offsetWidth / 2;
+      const dist = Math.abs(slideCenter - trackCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIndex = i;
+      }
+    }
+    return bestIndex;
+  };
+
+  const updateMarkers = (activeIdx) => {
+    markers.forEach((btn, idx) => {
+      if (idx === activeIdx) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+  };
+
+  const withInstantRealign = (anchorIdx, mutator, lockOverflow = true) => {
+    const anchorEl = slides[anchorIdx];
+    const beforeLeft = anchorEl.offsetLeft;
+    const prevSnap = track.style.scrollSnapType;
+
+    isCompensating = true;
+    track.style.scrollSnapType = 'none';
+    if (lockOverflow) track.style.overflowX = 'hidden';
+
+    mutator();
+
+    const delta = anchorEl.offsetLeft - beforeLeft;
+    if (delta !== 0) {
+      track.scrollBy({ left: delta, behavior: 'instant' });
+    }
+
+    requestAnimationFrame(() => {
+      track.style.scrollSnapType = prevSnap;
+      if (lockOverflow) {
+        requestAnimationFrame(() => {
+          track.style.overflowX = '';
+          isCompensating = false;
+        });
+      } else {
+        isCompensating = false;
+      }
+    });
+  };
+
+  const scrollToDomIndex = (domIdx) => {
+    const slide = slides[domIdx];
+    if (!slide) return;
+    const targetLeft = slide.offsetLeft + slide.offsetWidth / 2 - track.clientWidth / 2;
+    const delta = targetLeft - track.scrollLeft;
+    if (Math.abs(delta) < 1) {
+      pendingTarget = null;
+      return;
+    }
+    ignoreSettleAt = track.scrollLeft;
+    track.scrollBy({
+      left: delta,
+      behavior: prefersReducedMotion() ? 'instant' : 'smooth'
+    });
+  };
+
+  const applyParking = (index, lockOverflow = true) => {
+    if (!canLoop) return;
+    const prevProp = track.style.getPropertyValue('--current');
+    const nextProp = String(index);
+    if (prevProp === nextProp) return;
+    withInstantRealign(index, () => {
+      track.style.setProperty('--current', nextProp);
+    }, lockOverflow);
+  };
+
+  const handleSettle = () => {
+    if (isCompensating) return;
+    if (ignoreSettleAt !== null && Math.abs(track.scrollLeft - ignoreSettleAt) < 2) {
+      ignoreSettleAt = null;
+      return;
+    }
+    ignoreSettleAt = null;
+
+    const settledIdx = getNearestDomIndex();
+    if (pendingTarget !== null && settledIdx !== pendingTarget) {
+      return;
+    }
+    pendingTarget = null;
+    current = settledIdx;
+    updateMarkers(current);
+
+    const hadQueued = queuedDirection !== 0;
+    applyParking(current, !hadQueued);
+
+    if (userInitiated && current !== lastSettled && statusEl) {
+      statusEl.textContent = `Slide ${current + 1} of ${count}`;
+    }
+    lastSettled = current;
+
+    if (hadQueued) {
+      const dir = queuedDirection;
+      queuedDirection = 0;
+      stepBy(dir);
+    }
+  };
+
+  const stepBy = (dir) => {
+    userInitiated = true;
+    if (track.style.getPropertyValue('--current') === 'initial') {
+      queuedDirection = dir;
+      return;
+    }
+
+    const baseIdx = pendingTarget !== null ? pendingTarget : getNearestDomIndex();
+    const visual = getVisualOrder();
+    const pos = visual.findIndex((item) => item.domIndex === baseIdx);
+    const nextPos = pos + dir;
+
+    if (nextPos >= 0 && nextPos < visual.length) {
+      const targetIdx = visual[nextPos].domIndex;
+      pendingTarget = targetIdx;
+      updateMarkers(targetIdx);
+      scrollToDomIndex(targetIdx);
+    }
+  };
+
+  prevBtn?.addEventListener('click', () => stepBy(-1));
+  nextBtn?.addEventListener('click', () => stepBy(1));
+
+  markers.forEach((btn, targetIdx) => {
+    btn.addEventListener('click', () => {
+      userInitiated = true;
+      const baseIdx = pendingTarget !== null ? pendingTarget : getNearestDomIndex();
+      if (targetIdx === baseIdx) return;
+
+      pendingTarget = targetIdx;
+      updateMarkers(targetIdx);
+
+      if (canLoop) {
+        withInstantRealign(baseIdx, () => {
+          track.style.setProperty('--current', 'initial');
+        }, false);
+      }
+
+      scrollToDomIndex(targetIdx);
+    });
+  });
+
+  track.addEventListener('scroll', () => {
+    if (isCompensating) return;
+    userInitiated = true;
+    if (pendingTarget === null && !rafScrollId) {
+      rafScrollId = requestAnimationFrame(() => {
+        rafScrollId = 0;
+        const nearest = getNearestDomIndex();
+        if (nearest !== current) {
+          current = nearest;
+          updateMarkers(current);
+        }
+      });
+    }
+
+    if (!('onscrollend' in window)) {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(handleSettle, 120);
+    }
+  }, { passive: true });
+
+  if ('onscrollend' in window) {
+    track.addEventListener('scrollend', handleSettle);
+  }
+
+  // Silent initial state sync: measure Slide 1 before parking Slide 4 to order: -1
+  current = getNearestDomIndex();
+  lastSettled = current;
+  updateMarkers(current);
+  if (canLoop) {
+    withInstantRealign(current, () => {
+      track.style.setProperty('--current', String(current));
+    }, false);
+  }
+}
+
+document.querySelectorAll('.carousel').forEach(initCarousel);
 
 const yearSpan = document.getElementById('copyright-year');
 if (yearSpan) {

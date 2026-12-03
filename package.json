@@ -1,0 +1,9 @@
+{
+  "name": "jawa-and-jawa-advocates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Jawa & Jawa, Advocates & Solicitors",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

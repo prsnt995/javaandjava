@@ -5,35 +5,35 @@
     --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-    /* Brochure Palette: Obsidian, Warm Espresso-Charcoal, Slate, Brushed Gold & Ivory */
-    --color-obsidian: #100e0c;
-    --color-obsidian-soft: #171411;
-    --color-espresso: #1e1915;
-    --color-slate-surface: #252320;
-    --color-card-dark: #15120f;
-    --color-card-border: rgb(212 175 106 / 0.26);
+    /* White Legal Theme Palette */
+    --color-white: #ffffff;
+    --color-ivory: #f8f6f1;
+    --color-stone: #f1ede4;
+    --color-card-tint: #fcfbf8;
 
-    --color-gold: #d4af6a;
-    --color-gold-bright: #e4c485;
-    --color-gold-deep: #a8833e;
+    --color-navy: #0f1e33;
+    --color-navy-hover: #1a2f4d;
+    --color-ink: #141b24;
+    --color-slate: #3f4b5b;
+    --color-muted: #566272;
 
-    --color-ivory: #f4efe6;
-    --color-stone: #d3cbc0;
-    --color-muted: #b2a99c;
+    --color-gold: #c59f50;
+    --color-gold-bright: #d4af6a;
+    --color-gold-text: #7d5d1e;
+    --color-gold-tint: #faf5e8;
 
-    --color-error: #ff8a80;
-    --color-error-bg: rgb(179 38 30 / 0.18);
-    --color-success: #7ee2a8;
-    --color-success-bg: rgb(20 108 59 / 0.22);
+    --color-border: #e2dcd0;
+    --color-border-strong: #c8beaa;
 
-    --focus-ring: #e4c485;
+    --focus-ring: #0b57d0;
 
     --radius-sm: 0.25rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
 
-    --shadow-md: 0 14px 34px -12px rgb(0 0 0 / 0.55);
-    --shadow-lg: 0 28px 60px -14px rgb(0 0 0 / 0.78);
+    --shadow-sm: 0 2px 8px rgb(15 30 51 / 0.05), 0 1px 2px rgb(15 30 51 / 0.04);
+    --shadow-md: 0 16px 36px -16px rgb(15 30 51 / 0.14);
+    --shadow-lg: 0 28px 54px -16px rgb(15 30 51 / 0.22);
 
     --container-max: 75rem;
     --header-height: 4.75rem;
@@ -45,7 +45,7 @@
     box-sizing: border-box;
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + 1rem);
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -88,32 +88,32 @@
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.65;
-    color: var(--color-ivory);
-    background-color: var(--color-obsidian);
+    color: var(--color-ink);
+    background-color: var(--color-white);
     -webkit-font-smoothing: antialiased;
     text-align: start;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
-    font-weight: 600;
-    line-height: 1.15;
+    font-weight: 700;
+    line-height: 1.16;
     letter-spacing: -0.01em;
     text-wrap: balance;
-    color: var(--color-ivory);
+    color: var(--color-navy);
   }
 
   h1 {
-    font-size: clamp(2.5rem, 1.7rem + 3vw, 4.2rem);
-    letter-spacing: 0.04em;
+    font-size: clamp(2.4rem, 1.65rem + 2.8vw, 3.85rem);
+    letter-spacing: 0.03em;
   }
 
   h2 {
-    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.85rem);
+    font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.7rem);
   }
 
   h3 {
-    font-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.6rem);
+    font-size: clamp(1.28rem, 1.1rem + 0.5vw, 1.55rem);
   }
 
   p {
@@ -122,12 +122,12 @@
   }
 
   a {
-    color: var(--color-gold);
+    color: var(--color-navy);
     text-underline-offset: 0.22em;
   }
 
   a:hover {
-    color: var(--color-gold-bright);
+    color: var(--color-gold-text);
   }
 
   :focus-visible {
@@ -160,8 +160,8 @@
     inset-inline-start: 0.75rem;
     z-index: 1000;
     padding: 0.75rem 1.25rem;
-    background: var(--color-obsidian);
-    color: var(--color-ivory);
+    background: var(--color-navy);
+    color: var(--color-white);
     border: 2px solid var(--color-gold);
     border-radius: var(--radius-sm);
     font-weight: 600;
@@ -181,10 +181,10 @@
     position: sticky;
     inset-block-start: 0;
     z-index: 50;
-    background-color: rgb(16 14 12 / 0.94);
+    background-color: rgb(255 255 255 / 0.96);
     backdrop-filter: blur(10px);
-    color: var(--color-ivory);
-    border-block-end: 1px solid var(--color-card-border);
+    color: var(--color-ink);
+    border-block-end: 1px solid var(--color-border);
   }
 
   .site-header.is-measuring * {
@@ -209,18 +209,18 @@
     display: inline-flex;
     align-items: center;
     gap: clamp(0.45rem, 1.5vw, 0.75rem);
-    color: var(--color-ivory);
+    color: var(--color-navy);
     text-decoration: none;
     padding-block: 0.2rem;
     min-inline-size: 0;
   }
 
   .site-logo:hover {
-    color: var(--color-gold);
+    color: var(--color-gold-text);
   }
 
   .brand-mark {
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     flex-shrink: 0;
     inline-size: clamp(1.85rem, 4vw, 2.25rem);
     block-size: auto;
@@ -237,13 +237,15 @@
     font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.38rem);
     font-weight: 700;
     letter-spacing: 0.08em;
+    color: var(--color-navy);
   }
 
   .brand-sub {
     font-size: clamp(0.58rem, 0.52rem + 0.22vw, 0.68rem);
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
+    font-weight: 600;
   }
 
   .menu-button {
@@ -252,18 +254,19 @@
     align-items: center;
     gap: 0.45rem;
     min-block-size: 44px;
-    padding: 0.45rem 0.8rem;
-    border: 1px solid var(--color-card-border);
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-sm);
-    background: rgb(255 255 255 / 0.04);
-    color: var(--color-ivory);
+    background: var(--color-white);
+    color: var(--color-navy);
     font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
   }
 
   .menu-button:hover {
-    border-color: var(--color-gold);
+    border-color: var(--color-navy);
+    background: var(--color-ivory);
   }
 
   .site-menu {
@@ -278,10 +281,10 @@
     max-block-size: calc(100dvh - 6rem);
     margin: 0.5rem 0 0;
     padding: 0.75rem;
-    border: 1px solid var(--color-card-border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    background-color: var(--color-obsidian-soft);
-    color: var(--color-ivory);
+    background-color: var(--color-white);
+    color: var(--color-ink);
     box-shadow: var(--shadow-lg);
     overflow: auto;
   }
@@ -292,7 +295,7 @@
   }
 
   .site-menu::backdrop {
-    background: rgb(0 0 0 / 0.65);
+    background: rgb(15 30 51 / 0.35);
   }
 
   .site-menu a {
@@ -301,34 +304,35 @@
     min-block-size: 44px;
     padding: 0.5rem 0.8rem;
     border-radius: var(--radius-sm);
-    color: var(--color-ivory);
+    color: var(--color-ink);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
   }
 
   .site-menu a:hover {
-    background: rgb(212 175 106 / 0.1);
-    color: var(--color-gold-bright);
+    background: var(--color-ivory);
+    color: var(--color-gold-text);
   }
 
   .site-menu a[aria-current="location"] {
-    color: var(--color-gold-bright);
-    font-weight: 600;
+    color: var(--color-navy);
+    font-weight: 700;
+    background: var(--color-gold-tint);
     box-shadow: inset 3px 0 0 var(--color-gold);
   }
 
   .site-menu .nav-cta {
     margin-block-start: 0.35rem;
-    background-color: var(--color-gold);
-    color: var(--color-obsidian);
-    font-weight: 700;
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    font-weight: 600;
     justify-content: center;
   }
 
   .site-menu .nav-cta:hover {
-    background-color: var(--color-gold-bright);
-    color: var(--color-obsidian);
+    background-color: var(--color-navy-hover);
+    color: var(--color-white);
   }
 
   /* Wide inline navigation */
@@ -362,6 +366,7 @@
   }
 
   .site-header.is-wide .site-menu a[aria-current="location"] {
+    background: transparent;
     box-shadow: inset 0 -2px 0 var(--color-gold);
   }
 
@@ -380,7 +385,7 @@
     min-block-size: 48px;
     padding: 0.75rem 1.5rem;
     border-radius: var(--radius-sm);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
@@ -389,166 +394,263 @@
   }
 
   .button-primary {
-    background-color: var(--color-gold);
-    color: var(--color-obsidian);
-    border-color: var(--color-gold);
+    background-color: var(--color-navy);
+    color: var(--color-white);
+    border-color: var(--color-navy);
   }
 
   .button-primary:hover:not(:disabled) {
-    background-color: var(--color-gold-bright);
-    color: var(--color-obsidian);
+    background-color: var(--color-navy-hover);
+    color: var(--color-white);
   }
 
-  .button-outline-light {
-    background-color: rgb(255 255 255 / 0.04);
-    color: var(--color-ivory);
-    border-color: var(--color-gold-deep);
+  .button-outline {
+    background-color: var(--color-white);
+    color: var(--color-navy);
+    border-color: var(--color-border-strong);
   }
 
-  .button-outline-light:hover {
-    background-color: rgb(212 175 106 / 0.14);
-    color: var(--color-gold-bright);
+  .button-outline:hover {
+    background-color: var(--color-ivory);
+    border-color: var(--color-navy);
+    color: var(--color-navy);
   }
 
   .button-secondary {
-    background-color: var(--color-espresso);
-    color: var(--color-ivory);
-    border-color: var(--color-card-border);
+    background-color: var(--color-stone);
+    color: var(--color-navy);
+    border-color: var(--color-border-strong);
   }
 
   .button-secondary:hover {
-    border-color: var(--color-gold);
+    background-color: #e6dfd2;
+    color: var(--color-navy);
   }
 
-  /* Hero */
+  /* Hero & Interactive Slider (Carousel) */
   .hero {
-    position: relative;
-    overflow: clip;
-    background-color: var(--color-obsidian);
-    padding-block: clamp(3.5rem, 6vw, 6rem);
-    border-block-end: 1px solid var(--color-card-border);
+    background: linear-gradient(180deg, var(--color-white) 0%, var(--color-ivory) 100%);
+    padding-block: clamp(2rem, 4vw, 3.25rem) clamp(2.5rem, 4.5vw, 3.75rem);
+    border-block-end: 1px solid var(--color-border);
   }
 
-  .hero-backdrop {
+  .hero-carousel {
+    position: relative;
+  }
+
+  .carousel-controls {
     position: absolute;
-    inset: 0;
-    z-index: 0;
+    inset-block-start: 50%;
+    inset-inline: 0.5rem;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
     pointer-events: none;
   }
 
-  .hero-backdrop img {
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-    object-position: center 22%;
-    opacity: 0.22;
+  @media (min-width: 82rem) {
+    .carousel-controls {
+      inset-inline: -1.4rem;
+    }
   }
 
-  .hero-backdrop::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      95deg,
-      rgb(16 14 12 / 0.96) 0%,
-      rgb(16 14 12 / 0.88) 52%,
-      rgb(16 14 12 / 0.72) 100%
-    );
+  .carousel-btn {
+    pointer-events: auto;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-strong);
+    background-color: rgb(255 255 255 / 0.94);
+    color: var(--color-navy);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
   }
 
+  .carousel-btn:hover {
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+    border-radius: var(--radius-md);
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-track {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .carousel-track > * {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
+
+  /* Continuous looping order parking for first & last slides */
+  .carousel-track > :first-child {
+    order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+  }
+
+  .carousel-track > :last-child {
+    order: calc(-1 * clamp(0, 2 - var(--current), 1));
+  }
+
+  .hero-slide {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-block-start: 4px solid var(--color-gold);
+    border-radius: var(--radius-md);
+    padding: clamp(1.5rem, 3.5vw, 3rem);
+    box-shadow: var(--shadow-md);
+  }
+
+  .carousel-markers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-block-start: 1.25rem;
+  }
+
+  .carousel-markers button {
+    display: inline-block;
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+    padding: 0.62rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--color-border-strong);
+    background-clip: padding-box;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: inline-size 0.2s ease, background-color 0.2s ease;
+  }
+
+  .carousel-markers button:hover {
+    background-color: var(--color-gold-text);
+  }
+
+  .carousel-markers button[aria-current="true"] {
+    inline-size: 3rem;
+    background-color: var(--color-navy);
+    outline: 2px solid var(--color-gold);
+    outline-offset: -5px;
+  }
+
+  /* Slide internal layout */
   .hero-grid {
-    position: relative;
-    z-index: 1;
     display: grid;
-    gap: clamp(2rem, 4vw, 3.5rem);
+    gap: clamp(1.75rem, 3.5vw, 3rem);
     align-items: center;
   }
 
   @media (min-width: 58rem) {
     .hero-grid {
-      grid-template-columns: 1.3fr 0.95fr;
+      grid-template-columns: 1.25fr 0.95fr;
     }
   }
 
   .hero-monogram-row {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    margin-block-end: 1.15rem;
+    gap: 0.95rem;
+    margin-block-end: 1rem;
   }
 
   .hero-monogram {
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     flex-shrink: 0;
   }
 
   .eyebrow {
     font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-gold);
-    margin-block-end: 0.25rem;
+    color: var(--color-gold-text);
+    margin-block-end: 0.2rem;
   }
 
   .hero-motto {
     font-family: var(--font-serif);
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--color-gold-bright);
+    letter-spacing: 0.12em;
+    color: var(--color-navy);
   }
 
   .hero h1 {
-    color: var(--color-ivory);
-    margin-block-end: 0.75rem;
+    margin-block-end: 0.65rem;
+  }
+
+  .slide-heading {
+    font-size: clamp(1.95rem, 1.45rem + 1.9vw, 2.85rem);
+    margin-block-end: 0.85rem;
   }
 
   .gold-amp {
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     font-style: italic;
   }
 
   .hero-tagline {
-    font-size: 0.86rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-gold);
-    padding-block-end: 1rem;
-    margin-block-end: 1rem;
-    border-block-end: 1px solid var(--color-card-border);
+    color: var(--color-gold-text);
+    padding-block-end: 0.9rem;
+    margin-block-end: 0.9rem;
+    border-block-end: 1px solid var(--color-border);
   }
 
   .hero-lead {
-    font-size: clamp(1.06rem, 0.98rem + 0.35vw, 1.22rem);
+    font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.15rem);
     line-height: 1.65;
-    color: var(--color-stone);
-    margin-block-end: 1.85rem;
+    color: var(--color-slate);
+    margin-block-end: 1.5rem;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.9rem;
-    margin-block-end: 1.75rem;
+    gap: 0.85rem;
+    margin-block-end: 1.4rem;
   }
 
   .bci-inline-note {
     display: flex;
     align-items: flex-start;
     gap: 0.6rem;
-    padding: 0.9rem 1rem;
+    padding: 0.85rem 1rem;
     border-radius: var(--radius-sm);
-    background: rgb(21 18 15 / 0.85);
-    border: 1px solid var(--color-card-border);
-    font-size: 0.85rem;
+    background: var(--color-ivory);
+    border: 1px solid var(--color-border);
+    font-size: 0.84rem;
     line-height: 1.55;
     color: var(--color-muted);
   }
 
   .bci-inline-note svg {
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     flex-shrink: 0;
     margin-block-start: 0.2rem;
   }
@@ -558,82 +660,185 @@
     border: 0;
     padding: 0;
     margin-inline-start: 0.25rem;
-    color: var(--color-gold-bright);
-    font-weight: 600;
+    color: var(--color-navy);
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 0.2em;
     cursor: pointer;
   }
 
   .inline-link-btn:hover {
-    color: var(--color-ivory);
+    color: var(--color-gold-text);
   }
 
   .hero-panel {
-    background: rgb(21 18 15 / 0.92);
-    border: 1px solid var(--color-card-border);
-    border-block-start: 3px solid var(--color-gold);
+    background: var(--color-ivory);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    padding: clamp(1.5rem, 3vw, 2.15rem);
-    box-shadow: var(--shadow-md);
+    padding: clamp(1.25rem, 2.5vw, 1.65rem);
+  }
+
+  .slide-media-frame {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    margin-block-end: 1.1rem;
+  }
+
+  .slide-media-frame img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: center 22%;
+  }
+
+  .slide-portrait-card {
+    background: var(--color-ivory);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    max-inline-size: 24rem;
+    justify-self: center;
+  }
+
+  .slide-portrait-card img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1085 / 1071;
+    object-fit: cover;
+  }
+
+  .slide-portrait-card figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.85rem 1.1rem;
+    background: var(--color-white);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .slide-portrait-card strong {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--color-navy);
+  }
+
+  .slide-portrait-card span {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold-text);
+  }
+
+  .slide-quote {
+    padding: 1rem 1.25rem;
+    background: var(--color-gold-tint);
+    border-inline-start: 3px solid var(--color-gold);
+    margin-block-end: 1.5rem;
+  }
+
+  .slide-quote p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.24rem;
+    line-height: 1.42;
+    color: var(--color-navy);
+    margin-block-end: 0.4rem;
+  }
+
+  .slide-quote footer {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-gold-text);
+  }
+
+  .slide-scope-list {
+    display: grid;
+    gap: 0.65rem;
+    font-size: 0.92rem;
+    color: var(--color-slate);
+  }
+
+  .slide-scope-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding-block-end: 0.55rem;
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .slide-scope-list li:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+  }
+
+  .slide-scope-list strong {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--color-gold-text);
+    flex-shrink: 0;
   }
 
   .panel-header {
-    padding-block-end: 1rem;
-    margin-block-end: 1.15rem;
-    border-block-end: 1px solid var(--color-card-border);
+    padding-block-end: 0.85rem;
+    margin-block-end: 1rem;
+    border-block-end: 1px solid var(--color-border);
   }
 
   .panel-kicker {
     display: block;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-gold);
-    margin-block-end: 0.25rem;
+    color: var(--color-gold-text);
+    margin-block-end: 0.2rem;
   }
 
-  .panel-header h2 {
-    font-size: 1.65rem;
+  .panel-header h3 {
+    font-size: 1.45rem;
   }
 
   .forum-list {
     display: grid;
-    gap: 1.1rem;
+    gap: 0.95rem;
   }
 
   .forum-item dt {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--color-gold);
-    margin-block-end: 0.2rem;
+    color: var(--color-gold-text);
+    margin-block-end: 0.15rem;
   }
 
   .forum-item dd {
-    color: var(--color-stone);
-    font-size: 0.94rem;
+    color: var(--color-slate);
+    font-size: 0.92rem;
     overflow-wrap: anywhere;
   }
 
-  /* Section Alternation */
+  /* Light Theme Sections */
   .section {
     padding-block: clamp(3.75rem, 6vw, 5.5rem);
-    border-block-end: 1px solid rgb(212 175 106 / 0.14);
+    border-block-end: 1px solid var(--color-border);
   }
 
-  .section-obsidian {
-    background-color: var(--color-obsidian);
+  .section-white {
+    background-color: var(--color-white);
   }
 
-  .section-slate {
-    background-color: var(--color-slate-surface);
+  .section-ivory {
+    background-color: var(--color-ivory);
   }
 
-  .section-espresso {
-    background: linear-gradient(170deg, var(--color-espresso) 0%, var(--color-obsidian) 100%);
+  .section-stone {
+    background-color: var(--color-stone);
   }
 
   .section-header {
@@ -645,17 +850,17 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-gold);
-    margin-block-end: 0.5rem;
+    color: var(--color-gold-text);
+    margin-block-end: 0.45rem;
   }
 
   .section-intro {
-    color: var(--color-stone);
+    color: var(--color-slate);
     margin-block-start: 0.75rem;
     font-size: 1.03rem;
   }
 
-  /* About & Founder's Message (Brochure Page 2) */
+  /* About & Founder's Message */
   .practice-intro-grid {
     display: grid;
     gap: clamp(2rem, 4vw, 3.5rem);
@@ -675,7 +880,7 @@
 
   .lead-para {
     font-size: 1.06rem;
-    color: var(--color-stone);
+    color: var(--color-slate);
     margin-block-end: 1.75rem;
   }
 
@@ -686,26 +891,27 @@
   }
 
   .mini-pillar {
-    padding: 1.1rem 1.2rem;
-    background-color: var(--color-card-dark);
-    border: 1px solid var(--color-card-border);
+    padding: 1.15rem 1.2rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
   }
 
   .mini-pillar h3 {
     font-size: 1.18rem;
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
     margin-block-end: 0.35rem;
   }
 
   .mini-pillar p {
     font-size: 0.88rem;
-    color: var(--color-muted);
+    color: var(--color-slate);
   }
 
   .founder-portrait-frame {
-    background-color: var(--color-card-dark);
-    border: 2px solid var(--color-gold-deep);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-md);
     overflow: hidden;
     box-shadow: var(--shadow-md);
@@ -725,30 +931,31 @@
     justify-content: space-between;
     gap: 0.5rem;
     padding: 0.9rem 1.15rem;
-    border-block-start: 1px solid var(--color-card-border);
-    background-color: var(--color-obsidian-soft);
+    border-block-start: 1px solid var(--color-border);
+    background-color: var(--color-white);
   }
 
   .founder-portrait-frame strong {
     font-family: var(--font-serif);
-    font-size: 1.2rem;
+    font-size: 1.22rem;
     letter-spacing: 0.04em;
-    color: var(--color-ivory);
+    color: var(--color-navy);
   }
 
   .founder-portrait-frame span {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
   }
 
   .founder-message-card {
     padding: clamp(1.75rem, 3.5vw, 2.75rem);
-    background-color: var(--color-card-dark);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-sm);
   }
 
   .gold-rule-short {
@@ -764,14 +971,14 @@
   }
 
   .founder-body {
-    color: var(--color-stone);
+    color: var(--color-slate);
     font-size: 1.02rem;
     margin-block-end: 1.5rem;
   }
 
   .founder-quote {
     padding: 1.15rem 1.4rem;
-    background-color: rgb(255 255 255 / 0.03);
+    background-color: var(--color-gold-tint);
     border-inline-start: 3px solid var(--color-gold);
     margin-block-end: 1.5rem;
   }
@@ -781,7 +988,7 @@
     font-style: italic;
     font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
     line-height: 1.45;
-    color: var(--color-ivory);
+    color: var(--color-navy);
     max-inline-size: 62ch;
   }
 
@@ -800,7 +1007,7 @@
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 1.55rem;
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
     margin-block-end: 0.15rem;
   }
 
@@ -809,7 +1016,7 @@
     font-weight: 700;
     font-size: 1.1rem;
     letter-spacing: 0.08em;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
   }
 
   .signer-title {
@@ -818,7 +1025,7 @@
     color: var(--color-muted);
   }
 
-  /* Practice Areas Grid (Brochure Pages 3–7) */
+  /* Practice Areas Grid */
   .practice-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
@@ -829,20 +1036,22 @@
     display: flex;
     flex-direction: column;
     padding: 1.75rem;
-    background-color: var(--color-card-dark);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-card-tint);
+    border: 1px solid var(--color-border);
+    border-block-start: 3px solid var(--color-navy);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .practice-card:hover {
-    border-color: var(--color-gold);
+    border-block-start-color: var(--color-gold);
+    box-shadow: var(--shadow-md);
   }
 
   .practice-card-featured {
-    background: linear-gradient(160deg, #1b1713 0%, #120f0c 100%);
-    border-color: rgb(212 175 106 / 0.45);
+    background-color: var(--color-ivory);
+    border-block-start-color: var(--color-gold);
   }
 
   .card-top-meta {
@@ -857,7 +1066,7 @@
     font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
   }
 
   .card-icon {
@@ -866,9 +1075,9 @@
     inline-size: 2.65rem;
     block-size: 2.65rem;
     border-radius: var(--radius-sm);
-    background-color: rgb(212 175 106 / 0.08);
-    color: var(--color-gold);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-gold-tint);
+    color: var(--color-gold-text);
+    border: 1px solid var(--color-border);
     flex-shrink: 0;
   }
 
@@ -877,7 +1086,7 @@
   }
 
   .card-subtitle {
-    color: var(--color-stone);
+    color: var(--color-slate);
     font-size: 0.93rem;
     margin-block-end: 1.1rem;
   }
@@ -887,7 +1096,7 @@
     gap: 0.45rem;
     margin-block-end: 1.25rem;
     font-size: 0.9rem;
-    color: var(--color-muted);
+    color: var(--color-slate);
   }
 
   .card-bullets li {
@@ -899,23 +1108,23 @@
     content: "•";
     position: absolute;
     inset-inline-start: 0;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     font-weight: 700;
   }
 
   .card-callout {
     padding: 0.75rem 0.95rem;
-    background-color: rgb(212 175 106 / 0.07);
+    background-color: var(--color-gold-tint);
     border-inline-start: 2px solid var(--color-gold);
     font-size: 0.82rem;
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
     margin-block-end: 1.25rem;
   }
 
   .card-actions {
     margin-block-start: auto;
     padding-block-start: 1rem;
-    border-block-start: 1px solid var(--color-card-border);
+    border-block-start: 1px solid var(--color-border);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -930,8 +1139,8 @@
     padding: 0.25rem 0;
     background: none;
     border: 0;
-    color: var(--color-ivory);
-    font-weight: 600;
+    color: var(--color-navy);
+    font-weight: 700;
     font-size: 0.9rem;
     cursor: pointer;
     text-decoration: underline;
@@ -940,7 +1149,7 @@
   }
 
   .text-action:hover {
-    color: var(--color-gold-bright);
+    color: var(--color-gold-text);
   }
 
   .card-inquire {
@@ -950,26 +1159,28 @@
     padding: 0.35rem 0.85rem;
     font-size: 0.86rem;
     font-weight: 600;
-    color: var(--color-gold);
+    color: var(--color-navy);
     text-decoration: none;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--color-gold-deep);
+    border: 1px solid var(--color-gold);
+    background-color: var(--color-white);
   }
 
   .card-inquire:hover {
-    background-color: var(--color-gold);
-    border-color: var(--color-gold);
-    color: var(--color-obsidian);
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-white);
   }
 
-  /* 7-Step Client Journey Timeline (Brochure Page 9) */
+  /* 7-Step Client Journey Timeline */
   .journey-timeline {
     display: grid;
     gap: 1.1rem;
     padding: clamp(1.25rem, 3vw, 2.25rem);
-    background-color: var(--color-card-dark);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
   }
 
   .journey-step {
@@ -987,7 +1198,7 @@
     inset-block-start: 2.5rem;
     inset-block-end: -1.1rem;
     inline-size: 1px;
-    background-color: var(--color-card-border);
+    background-color: var(--color-border-strong);
   }
 
   .step-marker {
@@ -996,15 +1207,15 @@
     inline-size: 2.4rem;
     block-size: 2.4rem;
     border-radius: 50%;
-    background-color: var(--color-gold);
-    color: var(--color-obsidian);
+    background-color: var(--color-navy);
+    color: var(--color-white);
     flex-shrink: 0;
     position: relative;
     z-index: 1;
   }
 
   .journey-step.is-final .step-marker {
-    background-color: var(--color-gold-bright);
+    background-color: var(--color-gold-text);
   }
 
   .step-content {
@@ -1017,7 +1228,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     margin-block-end: 0.15rem;
   }
 
@@ -1028,7 +1239,7 @@
   }
 
   .step-content p {
-    color: var(--color-stone);
+    color: var(--color-slate);
     font-size: 0.94rem;
   }
 
@@ -1039,13 +1250,13 @@
     max-inline-size: none;
   }
 
-  /* Retainership Section (Brochure Page 8) */
+  /* Retainership Section */
   .retainer-panel {
     padding: clamp(1.5rem, 3.5vw, 2.5rem);
-    background-color: var(--color-card-dark);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-sm);
   }
 
   .retainer-grid {
@@ -1067,7 +1278,7 @@
   .gold-bullet-list {
     display: grid;
     gap: 0.7rem;
-    color: var(--color-stone);
+    color: var(--color-slate);
     font-size: 0.95rem;
   }
 
@@ -1080,14 +1291,14 @@
     content: "•";
     position: absolute;
     inset-inline-start: 0;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     font-weight: 700;
   }
 
   .retainer-footer-bar {
     margin-block-start: 2rem;
     padding-block-start: 1.5rem;
-    border-block-start: 1px solid var(--color-card-border);
+    border-block-start: 1px solid var(--color-border);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1099,7 +1310,7 @@
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     max-inline-size: none;
   }
 
@@ -1127,22 +1338,23 @@
     min-block-size: 44px;
     padding: 0.45rem 1rem;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--color-card-border);
-    background-color: var(--color-card-dark);
-    color: var(--color-ivory);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-white);
+    color: var(--color-navy);
     font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
   }
 
   .filter-btn:hover {
-    border-color: var(--color-gold);
+    border-color: var(--color-navy);
+    background-color: var(--color-ivory);
   }
 
   .filter-btn[aria-pressed="true"] {
-    background-color: var(--color-gold);
-    border-color: var(--color-gold);
-    color: var(--color-obsidian);
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-white);
   }
 
   .insights-grid {
@@ -1155,9 +1367,10 @@
     display: flex;
     flex-direction: column;
     padding: 1.65rem;
-    background-color: var(--color-card-dark);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-card-tint);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
   }
 
   .insight-card[hidden] {
@@ -1177,14 +1390,14 @@
   .insight-tag {
     display: inline-block;
     padding: 0.2rem 0.6rem;
-    background-color: rgb(212 175 106 / 0.12);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-gold-tint);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     font-weight: 700;
     font-size: 0.74rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-gold-bright);
+    color: var(--color-gold-text);
   }
 
   .insight-card h3 {
@@ -1192,7 +1405,7 @@
   }
 
   .insight-card p {
-    color: var(--color-stone);
+    color: var(--color-slate);
     font-size: 0.94rem;
     margin-block-end: 1.15rem;
   }
@@ -1217,11 +1430,11 @@
 
   .whatsapp-panel {
     padding: clamp(1.5rem, 3vw, 2.35rem);
-    background-color: var(--color-card-dark);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-block-start: 3px solid var(--color-gold);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-sm);
   }
 
   .whatsapp-panel h3 {
@@ -1230,13 +1443,13 @@
   }
 
   .whatsapp-desc {
-    color: var(--color-stone);
+    color: var(--color-slate);
     font-size: 0.98rem;
     margin-block-end: 1.35rem;
   }
 
   .whatsapp-desc strong {
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
   }
 
   .topic-selector {
@@ -1250,9 +1463,9 @@
     min-block-size: 44px;
     padding: 0.45rem 0.95rem;
     border-radius: var(--radius-sm);
-    border: 1px solid var(--color-card-border);
-    background-color: var(--color-obsidian);
-    color: var(--color-stone);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-ivory);
+    color: var(--color-navy);
     font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
@@ -1260,14 +1473,13 @@
   }
 
   .topic-pill:hover {
-    border-color: var(--color-gold);
-    color: var(--color-ivory);
+    border-color: var(--color-navy);
   }
 
   .topic-pill[aria-pressed="true"] {
-    background-color: var(--color-gold);
-    border-color: var(--color-gold);
-    color: var(--color-obsidian);
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-white);
   }
 
   .selected-topic-note {
@@ -1277,7 +1489,7 @@
   }
 
   .selected-topic-note strong {
-    color: var(--color-gold-bright);
+    color: var(--color-gold-text);
   }
 
   .direct-cta-row {
@@ -1296,19 +1508,19 @@
   .button-whatsapp {
     background-color: #1b7f48;
     color: #ffffff;
-    border-color: #25a35e;
+    border-color: #18703f;
   }
 
   .button-whatsapp:hover {
-    background-color: #219653;
-    border-color: #2fc46e;
+    background-color: #16683b;
+    border-color: #125631;
     color: #ffffff;
   }
 
   .whatsapp-disclaimer {
     padding: 1rem 1.15rem;
-    background-color: rgb(255 255 255 / 0.03);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     font-size: 0.86rem;
     line-height: 1.6;
@@ -1316,7 +1528,7 @@
   }
 
   .whatsapp-disclaimer strong {
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
   }
 
   /* Office Sidebar */
@@ -1327,11 +1539,11 @@
 
   .office-card {
     padding: clamp(1.5rem, 3vw, 2rem);
-    background-color: var(--color-card-dark);
-    border: 1px solid var(--color-card-border);
-    border-block-start: 3px solid var(--color-gold);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-block-start: 3px solid var(--color-navy);
     border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-sm);
   }
 
   .office-card h3 {
@@ -1341,10 +1553,11 @@
   }
 
   .office-sub {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     margin-block-end: 1.25rem;
   }
 
@@ -1358,48 +1571,48 @@
     font-weight: 700;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
     margin-block-end: 0.2rem;
   }
 
   .contact-item dd {
     font-size: 0.94rem;
-    color: var(--color-stone);
+    color: var(--color-slate);
     line-height: 1.55;
     overflow-wrap: anywhere;
   }
 
   .ethos-card {
     padding: 1.35rem 1.5rem;
-    background-color: var(--color-obsidian-soft);
-    border: 1px solid var(--color-card-border);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
   }
 
   .ethos-card h4 {
     font-size: 1.22rem;
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
     margin-block-end: 0.45rem;
   }
 
   .ethos-card p {
     font-size: 0.9rem;
-    color: var(--color-muted);
+    color: var(--color-slate);
   }
 
   /* Footer */
   .site-footer {
-    background-color: #0b0908;
-    color: var(--color-muted);
+    background-color: var(--color-stone);
+    color: var(--color-slate);
     padding-block: 3.5rem 2rem;
-    border-block-start: 2px solid var(--color-gold-deep);
+    border-block-start: 2px solid var(--color-gold);
   }
 
   .footer-top {
     display: grid;
     gap: 2rem;
     padding-block-end: 2rem;
-    border-block-end: 1px solid var(--color-card-border);
+    border-block-end: 1px solid var(--color-border-strong);
   }
 
   @media (min-width: 48rem) {
@@ -1420,14 +1633,15 @@
     font-size: 1.45rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: var(--color-ivory);
+    color: var(--color-navy);
   }
 
   .footer-jurisdiction {
     font-size: 0.76rem;
+    font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
   }
 
   .footer-motto {
@@ -1435,7 +1649,7 @@
     font-weight: 700;
     font-size: 0.95rem;
     letter-spacing: 0.14em;
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
     margin-block-end: 0.6rem;
   }
 
@@ -1444,7 +1658,7 @@
   }
 
   .site-footer h3 {
-    color: var(--color-ivory);
+    color: var(--color-navy);
     font-size: 1.2rem;
     margin-block-end: 0.85rem;
   }
@@ -1457,13 +1671,13 @@
   .footer-nav a {
     display: inline-block;
     padding-block: 0.2rem;
-    color: var(--color-stone);
+    color: var(--color-slate);
     text-decoration: none;
     font-size: 0.9rem;
   }
 
   .footer-nav a:hover {
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
     text-decoration: underline;
   }
 
@@ -1473,25 +1687,25 @@
   }
 
   .footer-link-btn {
-    background: none;
-    border: 1px solid var(--color-gold-deep);
+    background: var(--color-white);
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-sm);
     padding: 0.5rem 0.95rem;
     min-block-size: 44px;
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
     font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
   }
 
   .footer-link-btn:hover {
-    background: rgb(212 175 106 / 0.12);
-    color: var(--color-ivory);
+    border-color: var(--color-navy);
+    background: var(--color-ivory);
   }
 
   .footer-disclaimer {
     padding-block: 1.5rem;
-    border-block-end: 1px solid var(--color-card-border);
+    border-block-end: 1px solid var(--color-border-strong);
     font-size: 0.84rem;
     line-height: 1.65;
   }
@@ -1501,7 +1715,7 @@
   }
 
   .footer-disclaimer strong {
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
   }
 
   .footer-bottom {
@@ -1510,19 +1724,43 @@
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.75rem 1.5rem;
     font-size: 0.84rem;
   }
 
-  .footer-credit a {
-    color: var(--color-gold-bright);
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.65rem;
+  }
+
+  .footer-policy-btn {
+    background: none;
+    border: 0;
+    padding: 0.35rem 0.15rem;
+    min-block-size: 44px;
+    color: var(--color-navy);
+    font-size: 0.84rem;
     font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    cursor: pointer;
+  }
+
+  .footer-policy-btn:hover {
+    color: var(--color-gold-text);
+  }
+
+  .footer-credit a {
+    color: var(--color-navy);
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 0.22em;
   }
 
   .footer-credit a:hover {
-    color: var(--color-ivory);
+    color: var(--color-gold-text);
   }
 
   /* Native Modal Dialogs */
@@ -1531,11 +1769,11 @@
     max-block-size: calc(100dvh - 3rem);
     margin: auto;
     padding: 0;
-    border: 1px solid var(--color-card-border);
-    border-block-start: 4px solid var(--color-gold);
+    border: 1px solid var(--color-border);
+    border-block-start: 4px solid var(--color-navy);
     border-radius: var(--radius-md);
-    background-color: var(--color-obsidian-soft);
-    color: var(--color-ivory);
+    background-color: var(--color-white);
+    color: var(--color-ink);
     box-shadow: var(--shadow-lg);
   }
 
@@ -1546,7 +1784,7 @@
   dialog::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: rgb(0 0 0 / 0.72);
+    background-color: rgb(15 30 51 / 0.55);
     backdrop-filter: blur(3px);
   }
 
@@ -1563,7 +1801,7 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-gold-text);
   }
 
   .dialog-close {
@@ -1571,29 +1809,29 @@
     place-items: center;
     min-inline-size: 44px;
     min-block-size: 44px;
-    border: 1px solid var(--color-card-border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background: var(--color-obsidian);
-    color: var(--color-ivory);
+    background: var(--color-ivory);
+    color: var(--color-navy);
     cursor: pointer;
   }
 
   .dialog-close:hover {
-    border-color: var(--color-gold);
-    color: var(--color-gold);
+    border-color: var(--color-navy);
+    background: var(--color-stone);
   }
 
   .dialog-title {
     padding-inline: 1.5rem;
     font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
-    color: var(--color-ivory);
+    color: var(--color-navy);
     margin-block-end: 0.85rem;
   }
 
   .dialog-body {
     padding-inline: 1.5rem;
     font-size: 0.95rem;
-    color: var(--color-stone);
+    color: var(--color-slate);
     display: grid;
     gap: 0.85rem;
   }
@@ -1606,18 +1844,18 @@
   }
 
   .dialog-body li::marker {
-    color: var(--color-gold);
+    color: var(--color-gold-text);
   }
 
   .dialog-body strong {
-    color: var(--color-gold-bright);
+    color: var(--color-navy);
   }
 
   .dialog-callout {
     padding: 0.85rem 1rem;
-    background-color: rgb(212 175 106 / 0.08);
+    background-color: var(--color-gold-tint);
     border-inline-start: 3px solid var(--color-gold);
-    color: var(--color-ivory);
+    color: var(--color-navy);
     font-size: 0.92rem;
   }
 
@@ -1628,12 +1866,13 @@
     gap: 0.75rem;
     padding: 1.25rem 1.5rem 1.5rem;
     margin-block-start: 1rem;
-    border-block-start: 1px solid var(--color-card-border);
+    border-block-start: 1px solid var(--color-border);
   }
 
   @media (forced-colors: active) {
     .site-header,
     .site-footer,
+    .hero-slide,
     .practice-card,
     .mini-pillar,
     .founder-message-card,
@@ -1646,7 +1885,8 @@
       border: 1px solid CanvasText;
     }
 
-    .site-menu a[aria-current="location"] {
+    .site-menu a[aria-current="location"],
+    .carousel-markers button[aria-current="true"] {
       outline: 2px solid Highlight;
     }
   }

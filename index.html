@@ -58,90 +58,236 @@
   </header>
 
   <main id="main-content">
-    <!-- 1. Hero Section (Brochure Page 1) -->
+    <!-- 1. Hero Slider Section (White Theme Showcase) -->
     <section id="home" class="hero">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img
-          src="assets/chambers-bookshelf.jpg"
-          alt=""
-          width="2382"
-          height="1719"
-          fetchpriority="high"
+      <div class="container">
+        <div
+          class="carousel hero-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Jawa and Jawa Chambers Highlights"
         >
-      </div>
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-monogram-row">
-            <svg class="hero-monogram" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
-              <rect x="10" y="9" width="44" height="3.8" fill="currentColor"/>
-              <path d="M21.8 15.5h5v25.8c0 7.8-5.1 12.1-14.2 13.2 5.4-2.7 9.2-6.4 9.2-13.2V15.5z" fill="currentColor"/>
-              <path d="M30.1 15.5h3.8v23.4l-3.8 3.8V15.5z" fill="currentColor"/>
-              <path d="M37.2 15.5h5v25.8c0 6.8 3.8 10.5 9.2 13.2-9.1-1.1-14.2-5.4-14.2-13.2V15.5z" fill="currentColor"/>
-            </svg>
-            <div>
-              <p class="eyebrow">Advocates &amp; Solicitors &bull; India</p>
-              <p class="hero-motto">PEOPLE &nbsp;|&nbsp; PRINCIPLES &nbsp;|&nbsp; PROGRESS</p>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" data-direction="previous" aria-label="Previous slide">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="carousel-btn" data-direction="next" aria-label="Next slide">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="carousel-track" tabindex="0" role="group" aria-label="Slides">
+            <!-- Slide 1: Firm Identity & Chambers -->
+            <div
+              class="hero-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="1 of 4"
+              data-marker-name="Go to slide 1: Firm Overview"
+            >
+              <div class="hero-grid">
+                <div class="hero-copy">
+                  <div class="hero-monogram-row">
+                    <svg class="hero-monogram" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+                      <rect x="10" y="9" width="44" height="3.8" fill="currentColor"/>
+                      <path d="M21.8 15.5h5v25.8c0 7.8-5.1 12.1-14.2 13.2 5.4-2.7 9.2-6.4 9.2-13.2V15.5z" fill="currentColor"/>
+                      <path d="M30.1 15.5h3.8v23.4l-3.8 3.8V15.5z" fill="currentColor"/>
+                      <path d="M37.2 15.5h5v25.8c0 6.8 3.8 10.5 9.2 13.2-9.1-1.1-14.2-5.4-14.2-13.2V15.5z" fill="currentColor"/>
+                    </svg>
+                    <div>
+                      <p class="eyebrow">Advocates &amp; Solicitors &bull; India</p>
+                      <p class="hero-motto">PEOPLE &nbsp;|&nbsp; PRINCIPLES &nbsp;|&nbsp; PROGRESS</p>
+                    </div>
+                  </div>
+
+                  <h1 id="main-heading" tabindex="-1">JAWA <span class="gold-amp">&amp;</span> JAWA</h1>
+                  <p class="hero-tagline">
+                    Strategic Counsel &bull; Precise Advocacy &bull; Client-Focused Representation
+                  </p>
+                  <p class="hero-lead">
+                    Confidential legal advisory and courtroom representation grounded in careful statutory preparation, commercial clarity, and procedural precision across Indian courts and tribunals.
+                  </p>
+
+                  <div class="hero-actions">
+                    <a href="#contact" class="button button-primary">Request a Consultation</a>
+                    <a href="#practice-areas" class="button button-outline">Explore Practice Areas</a>
+                  </div>
+
+                  <p class="bci-inline-note">
+                    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                      <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M10 9v5M10 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span>
+                      <strong>Confidential Legal Advisory &amp; Representation.</strong> In accordance with Bar Council of India rules, this website provides factual information only and does not constitute solicitation or advertisement.
+                      <button type="button" class="inline-link-btn" data-open-dialog="bci-notice-dialog">Read BCI Notice</button>
+                    </span>
+                  </p>
+                </div>
+
+                <aside class="hero-panel" aria-label="Chambers Overview">
+                  <figure class="slide-media-frame">
+                    <img
+                      src="assets/chambers-bookshelf.jpg"
+                      alt="Advocate Vaibhav Jawa in legal chambers library"
+                      width="2382"
+                      height="1719"
+                      fetchpriority="high"
+                    >
+                  </figure>
+                  <dl class="forum-list">
+                    <div class="forum-item">
+                      <dt>Principal Practice</dt>
+                      <dd>Delhi High Court, Supreme Court of India, District &amp; Commercial Courts, Tribunals</dd>
+                    </div>
+                    <div class="forum-item">
+                      <dt>Office &amp; Contact</dt>
+                      <dd>
+                        Shop No. 4, Roop Market, M.C. Road, Ganaur, Haryana-131101<br>
+                        <a href="tel:+919034680524">+91 9034680524</a> | <a href="tel:+919896124668">+91 9896124668</a><br>
+                        <a href="mailto:Jawaandjawaadvocates@gmail.com">Jawaandjawaadvocates@gmail.com</a>
+                      </dd>
+                    </div>
+                  </dl>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Slide 2: Founder & Purpose -->
+            <div
+              class="hero-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="2 of 4"
+              data-marker-name="Go to slide 2: Practice and Founder"
+            >
+              <div class="hero-grid">
+                <div class="hero-copy">
+                  <p class="eyebrow">01 | Our Practice &amp; Purpose</p>
+                  <h2 class="slide-heading">Built on Sound Counsel.<br>Driven by Purpose.</h2>
+                  <p class="hero-lead">
+                    Jawa &amp; Jawa is a client-focused legal practice providing strategic advice, dispute representation and practical legal solutions combining careful preparation, commercially aware advice and focused advocacy.
+                  </p>
+                  <blockquote class="slide-quote">
+                    <p>&ldquo;Our purpose is simple: to bring clarity to complex matters, confidence to important decisions, and a considered path forward.&rdquo;</p>
+                    <footer>&mdash; Vaibhav Jawa, Advocate | Delhi High Court</footer>
+                  </blockquote>
+                  <div class="hero-actions">
+                    <a href="#about" class="button button-primary">Read Founder&rsquo;s Message</a>
+                    <a href="#contact" class="button button-outline">Connect with Chambers</a>
+                  </div>
+                </div>
+
+                <figure class="slide-portrait-card">
+                  <img
+                    src="assets/vaibhav-jawa-portrait.jpg"
+                    alt="Vaibhav Jawa, Advocate at the Delhi High Court"
+                    width="1085"
+                    height="1071"
+                    loading="lazy"
+                  >
+                  <figcaption>
+                    <strong>Vaibhav Jawa</strong>
+                    <span>Advocate &bull; Delhi High Court</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Slide 3: Five Core Practice Verticals -->
+            <div
+              class="hero-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="3 of 4"
+              data-marker-name="Go to slide 3: Practice Areas"
+            >
+              <div class="hero-grid">
+                <div class="hero-copy">
+                  <p class="eyebrow">02 | Practice Areas</p>
+                  <h2 class="slide-heading">Focused Representation Across Core Legal Verticals</h2>
+                  <p class="hero-lead">
+                    Structured representation tailored to the facts, the forum, and the relief required—spanning civil &amp; commercial disputes, corporate advisory, criminal defence, property &amp; family law, and regulatory risk.
+                  </p>
+                  <div class="hero-actions">
+                    <a href="#practice-areas" class="button button-primary">Explore All Practice Areas</a>
+                    <a href="#contact" class="button button-outline">Inquire About a Matter</a>
+                  </div>
+                </div>
+
+                <div class="hero-panel">
+                  <div class="panel-header">
+                    <span class="panel-kicker">Dedicated Verticals</span>
+                    <h3>Core Practice Scope</h3>
+                  </div>
+                  <ul class="slide-scope-list">
+                    <li><strong>01</strong> Litigation &amp; Dispute Resolution (Civil, Writs, Appeals)</li>
+                    <li><strong>02</strong> Corporate &amp; Commercial Advisory (Contracts &amp; Risk)</li>
+                    <li><strong>03</strong> Criminal Litigation &amp; White-Collar Matters (BNSS &amp; Bail)</li>
+                    <li><strong>04</strong> Civil, Property &amp; Family Disputes</li>
+                    <li><strong>05</strong> Regulatory, Compliance &amp; Technology Legal Risk</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Process & Retainership -->
+            <div
+              class="hero-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="4 of 4"
+              data-marker-name="Go to slide 4: Process and Retainership"
+            >
+              <div class="hero-grid">
+                <div class="hero-copy">
+                  <p class="eyebrow">03 | Client Journey &amp; Retainership</p>
+                  <h2 class="slide-heading">From First Consultation to Resolution</h2>
+                  <p class="hero-lead">
+                    Every matter follows a disciplined seven-stage legal workflow—from conflict check, chronology building, and statutory research to pre-litigation notices, court action, and enforcement.
+                  </p>
+                  <div class="hero-actions">
+                    <a href="#process" class="button button-primary">View 7-Step Process</a>
+                    <a href="#retainership" class="button button-outline">Business Retainership</a>
+                  </div>
+                </div>
+
+                <div class="hero-panel">
+                  <div class="panel-header">
+                    <span class="panel-kicker">Ongoing Counsel</span>
+                    <h3>Direct Chamber Channels</h3>
+                  </div>
+                  <dl class="forum-list">
+                    <div class="forum-item">
+                      <dt>Institutional Retainership</dt>
+                      <dd>Day-to-day advisory, contract review, pre-litigation notices &amp; periodic legal-risk reviews</dd>
+                    </div>
+                    <div class="forum-item">
+                      <dt>Chambers Address</dt>
+                      <dd>Shop No. 4, Roop Market, M.C. Road, Ganaur, Haryana-131101</dd>
+                    </div>
+                    <div class="forum-item">
+                      <dt>Consultation Hours (IST)</dt>
+                      <dd>Mon&ndash;Fri, 10:00 AM &ndash; 6:30 PM | Sat by appointment</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
             </div>
           </div>
 
-          <h1 id="main-heading" tabindex="-1">JAWA <span class="gold-amp">&amp;</span> JAWA</h1>
-          <p class="hero-tagline">
-            Strategic Counsel &bull; Precise Advocacy &bull; Client-Focused Representation
-          </p>
-          <p class="hero-lead">
-            Confidential legal advisory and courtroom representation grounded in careful statutory preparation, commercial clarity, and procedural precision across Indian courts and tribunals.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#contact" class="button button-primary">Request a Consultation</a>
-            <a href="#practice-areas" class="button button-outline-light">Explore Practice Areas</a>
-          </div>
-
-          <p class="bci-inline-note">
-            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-              <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M10 9v5M10 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <span>
-              <strong>Confidential Legal Advisory &amp; Representation.</strong> In accordance with Bar Council of India rules, this website provides factual information only and does not constitute solicitation or advertisement.
-              <button type="button" class="inline-link-btn" data-open-dialog="bci-notice-dialog">Read BCI Notice</button>
-            </span>
-          </p>
+          <p class="visually-hidden carousel-status" role="status" aria-live="polite"></p>
+          <nav class="carousel-markers" aria-label="Choose a slide"></nav>
         </div>
-
-        <aside class="hero-panel" aria-label="Practice Overview">
-          <div class="panel-header">
-            <span class="panel-kicker">Chambers Overview</span>
-            <h2>Forums &amp; Core Mandate</h2>
-          </div>
-          <dl class="forum-list">
-            <div class="forum-item">
-              <dt>Principal Practice</dt>
-              <dd>High Court of Delhi, Supreme Court of India, District &amp; Sessions Courts, and Commercial Courts</dd>
-            </div>
-            <div class="forum-item">
-              <dt>Tribunals &amp; ADR</dt>
-              <dd>Arbitral Tribunals, NCLT, Consumer Commissions &amp; Statutory Regulatory Authorities</dd>
-            </div>
-            <div class="forum-item">
-              <dt>Core Pillars</dt>
-              <dd>Dispute Resolution, Corporate &amp; Commercial, Criminal &amp; White-Collar, Property &amp; Family, Regulatory Risk</dd>
-            </div>
-            <div class="forum-item">
-              <dt>Office &amp; Contact</dt>
-              <dd>
-                Shop No. 4, Roop Market, M.C. Road, Ganaur, Haryana-131101<br>
-                <a href="tel:+919034680524">+91 9034680524</a> | <a href="tel:+919896124668">+91 9896124668</a><br>
-                <a href="mailto:Jawaandjawaadvocates@gmail.com">Jawaandjawaadvocates@gmail.com</a>
-              </dd>
-            </div>
-          </dl>
-        </aside>
       </div>
     </section>
 
     <!-- 2. Our Practice & Founder's Message (Brochure Page 2) -->
-    <section id="about" class="section section-obsidian">
+    <section id="about" class="section section-ivory">
       <div class="container">
         <div class="practice-intro-grid">
           <div class="practice-copy">
@@ -207,7 +353,7 @@
     </section>
 
     <!-- 3. Practice Areas (Brochure Pages 3–7) -->
-    <section id="practice-areas" class="section section-slate">
+    <section id="practice-areas" class="section section-white">
       <div class="container">
         <div class="section-header">
           <p class="section-eyebrow">Practice Areas</p>
@@ -419,7 +565,7 @@
     </section>
 
     <!-- 4. Client Journey: How We Proceed (Brochure Page 9) -->
-    <section id="process" class="section section-obsidian">
+    <section id="process" class="section section-ivory">
       <div class="container">
         <div class="section-header">
           <p class="section-eyebrow">06 | How We Proceed</p>
@@ -529,7 +675,7 @@
     </section>
 
     <!-- 5. Ongoing Counsel: Retainership (Brochure Page 8) -->
-    <section id="retainership" class="section section-espresso">
+    <section id="retainership" class="section section-stone">
       <div class="container">
         <div class="section-header">
           <p class="section-eyebrow">07 | Ongoing Counsel</p>
@@ -582,7 +728,7 @@
     </section>
 
     <!-- 6. Insights / Legal Updates Section -->
-    <section id="insights" class="section section-obsidian">
+    <section id="insights" class="section section-white">
       <div class="container">
         <div class="insights-header">
           <div class="section-header">
@@ -666,7 +812,7 @@
     </section>
 
     <!-- 7. Consultation & Contact Section (Brochure Page 10) -->
-    <section id="contact" class="section section-slate">
+    <section id="contact" class="section section-ivory">
       <div class="container contact-layout">
         <div class="contact-direct-wrap">
           <div class="section-header">
@@ -714,8 +860,8 @@
 
               <a
                 href="tel:+919034680524"
-                class="button button-outline-light button-icon"
-                aria-label="Call +91 90346 80524"
+                class="button button-outline button-icon"
+                aria-label="Call +91 9034680524"
               >
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -842,6 +988,13 @@
 
       <div class="footer-bottom">
         <p>&copy; <span id="copyright-year">2026</span> Jawa &amp; Jawa &mdash; Advocates &amp; Solicitors. All rights reserved.</p>
+        <nav class="footer-legal-links" aria-label="Legal policies">
+          <button type="button" class="footer-policy-btn" data-legal="privacy">Privacy Policy</button>
+          <span aria-hidden="true">&bull;</span>
+          <button type="button" class="footer-policy-btn" data-legal="terms">Terms of Use</button>
+          <span aria-hidden="true">&bull;</span>
+          <button type="button" class="footer-policy-btn" data-open-dialog="bci-notice-dialog">Disclaimer</button>
+        </nav>
         <p class="footer-credit">
           Ganaur, Haryana &amp; New Delhi &bull; India &nbsp;|&nbsp; Developer:
           <a href="https://www.noeulenterprises.com" target="_blank" rel="noopener noreferrer">Noeul</a>
