@@ -62,8 +62,9 @@ if (header && headerInner && siteMenu) {
     window.addEventListener('resize', syncNavigationLayout);
   }
 
+  // Close mobile popover menu automatically on navigation
   siteMenu.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href^="#"]');
+    const link = event.target.closest('a');
     if (!link) return;
     if (!header.classList.contains('is-wide') && typeof siteMenu.hidePopover === 'function') {
       try {
@@ -77,253 +78,42 @@ if (header && headerInner && siteMenu) {
   });
 }
 
-// Track active section in primary navigation
-const navLinks = Array.from(document.querySelectorAll('.site-menu a[href^="#"]'));
-const trackedSections = navLinks
-  .map((link) => document.querySelector(link.getAttribute('href')))
-  .filter(Boolean);
-
-if ('IntersectionObserver' in window && trackedSections.length > 0) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-      if (!visible) return;
-      const activeId = `#${visible.target.id}`;
-      for (const link of navLinks) {
-        if (link.getAttribute('href') === activeId) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      }
-    },
-    {
-      rootMargin: '-28% 0px -56% 0px',
-      threshold: [0.1, 0.35]
-    }
-  );
-
-  for (const section of trackedSections) {
-    sectionObserver.observe(section);
-  }
-}
-
 /* ==========================================================================
-   2. Native <dialog> Modals (Full Brochure Practice Details & Legal Insights)
+   2. Native <dialog> Modals (Privacy Policy, Terms of Use & BCI Disclaimer)
    ========================================================================== */
-const PRACTICE_DETAILS = {
-  'dispute-resolution': {
-    eyebrow: '01 | Dispute Resolution',
-    title: 'Litigation & Dispute Resolution',
-    selectValue: 'Litigation & Dispute Resolution',
+const LEGAL_DOCS = {
+  privacy: {
+    eyebrow: 'Legal Notice • Data Protection',
+    title: 'Privacy Policy',
     paragraphs: [
-      'Representation designed around the facts, the forum and the relief that the client actually needs.'
+      'Jawa & Jawa, Advocates & Solicitors respects the privacy of visitors to this website (jawaandjawa.com). This website operates strictly as an informational resource and does not use invasive tracking cookies or sell visitor information.',
+      'When you voluntarily contact our chambers via WhatsApp (+91 9034680524 / +91 9896124668), telephone, or email (Jawaandjawaadvocates@gmail.com), any contact particulars or brief matter summary you provide are used solely for conflict screening, responding to your consultation request, and coordinating appointments.'
     ],
     sections: [
       {
-        heading: 'Core Services',
+        heading: 'Key Privacy Practices',
         items: [
-          'Civil and commercial litigation',
-          'High Court and appellate matters',
-          'Writ proceedings and constitutional remedies',
-          'Interim relief, injunctions and urgent applications',
-          'Contractual and business disputes',
-          'Property and possession disputes',
-          'Recovery, enforcement and execution strategy'
-        ]
-      },
-      {
-        heading: 'How We Approach a Dispute',
-        items: [
-          'Early assessment of jurisdiction, limitation and maintainability',
-          'Issue-wise legal research and case-law mapping',
-          'Evidence and document review',
-          'Pleadings, written submissions and hearing preparation',
-          'Negotiation or settlement assessment where appropriate',
-          'Post-order strategy and enforcement planning'
-        ]
-      }
-    ],
-    callout: 'THE OBJECTIVE: A clear legal route from facts to relief.'
-  },
-  'corporate-commercial': {
-    eyebrow: '02 | Business & Commerce',
-    title: 'Corporate & Commercial Advisory',
-    selectValue: 'Corporate & Commercial Advisory',
-    paragraphs: [
-      'Practical legal support for businesses that need contracts, risk management and responsive counsel.',
-      'For growing businesses: A legal function does not have to begin with a large in-house team. We can act as external counsel for defined matters or ongoing legal requirements, with advice structured around the business’s stage, risk profile and priorities.'
-    ],
-    sections: [
-      {
-        heading: 'Business-Facing Legal Support',
-        items: [
-          'Commercial agreements and contract drafting',
-          'Contract review, negotiation and risk allocation',
-          'Legal notices, replies and pre-litigation strategy',
-          'Corporate documentation and advisory',
-          'Vendor, service and employment documentation',
-          'Legal due diligence and issue identification',
-          'Retainer-based legal advisory for ongoing matters'
-        ]
-      }
-    ],
-    callout: 'ADVISORY • CONTRACTS • RISK • DISPUTES • RETAINER SUPPORT'
-  },
-  'criminal-law': {
-    eyebrow: '03 | Criminal Law',
-    title: 'Criminal Litigation & White-Collar Matters',
-    selectValue: 'Criminal Litigation & White-Collar Matters',
-    paragraphs: [
-      'Focused representation in sensitive criminal matters, with emphasis on preparation, procedure and protection of legal rights.'
-    ],
-    sections: [
-      {
-        heading: 'Selected Services',
-        items: [
-          'Criminal complaints, FIR-related strategy and procedural remedies',
-          'Bail and anticipatory bail matters',
-          'Trial preparation and criminal defence',
-          'Quashing and constitutional remedies',
-          'Economic offences and white-collar crime advisory',
-          'Cybercrime and technology-enabled fraud matters',
-          'NDPS and other special-statute litigation',
-          'Victim-side representation and legal remedies'
-        ]
-      }
-    ],
-    callout: 'CONFIDENTIALITY • PROCEDURAL PRECISION • PREPARED ADVOCACY'
-  },
-  'civil-property-family': {
-    eyebrow: '04 | Personal & Property Matters',
-    title: 'Civil, Property & Family Disputes',
-    selectValue: 'Civil, Property & Family Disputes',
-    paragraphs: [
-      'When a legal dispute affects property, relationships or personal rights, the advice must remain practical as well as legally sound.',
-      'Where possible, we help clients understand both the legal and practical consequences of each route.'
-    ],
-    sections: [
-      {
-        heading: 'Civil & Property',
-        items: [
-          'Property, possession and title disputes',
-          'Partition and inheritance-related matters',
-          'Specific performance and injunctions',
-          'Recovery and contractual claims',
-          'Consumer and service-related disputes'
-        ]
-      },
-      {
-        heading: 'Family & Personal',
-        items: [
-          'Matrimonial and family disputes',
-          'Maintenance and related proceedings',
-          'Domestic violence-related remedies',
-          'Child custody and related proceedings',
-          'Strategic settlement and negotiated resolution'
-        ]
-      }
-    ],
-    callout: 'PRACTICAL LEGAL ADVICE • CLEAR OPTIONS • FOCUSED RESOLUTION'
-  },
-  'regulatory-risk': {
-    eyebrow: '05 | Specialized Advisory',
-    title: 'Regulatory, Compliance & Legal Risk',
-    selectValue: 'Regulatory, Compliance & Legal Risk',
-    paragraphs: [
-      'For organisations and individuals navigating specialised statutes, regulatory exposure or technology-driven legal risk.',
-      'A preventative approach: The cost of legal risk is often highest before a dispute reaches court. We help clients identify contractual, procedural and compliance gaps early and build documentation that supports defensible decision-making.'
-    ],
-    sections: [
-      {
-        heading: 'Areas of Assistance',
-        items: [
-          'Regulatory and statutory compliance reviews',
-          'Data protection and privacy advisory',
-          'Cybercrime and digital evidence-related matters',
-          'Internal investigations and legal risk assessment',
-          'Legal notices, representations and regulatory responses',
-          'Special statutes and sector-specific litigation',
-          'Policy, process and documentation review'
-        ]
-      }
-    ],
-    callout: 'PREVENTATIVE RISK REVIEW • COMPLIANCE • DEFENSIBLE DOCUMENTATION'
-  }
-};
-
-const INSIGHT_DETAILS = {
-  'bnss-remedies': {
-    eyebrow: 'Legal Update • Criminal & BNSS',
-    title: 'Statutory Remedies for Non-Registration of Cognizable Offences Under BNSS §§173 & 175',
-    paragraphs: [
-      'Under the Bharatiya Nagarik Suraksha Sanhita (BNSS), a complainant seeking registration of a First Information Report (FIR) must follow a sequential statutory route before seeking judicial intervention.',
-      'Where a police station officer declines to record information disclosing a cognizable offence, Section 173(4) BNSS provides for sending the substance of the information in writing to the Superintendent of Police. Only thereafter, subject to statutory compliance and supporting affidavit, may an application be moved before the Magistrate under Section 175(3) BNSS.'
-    ],
-    sections: [
-      {
-        heading: 'Procedural Checklist',
-        items: [
-          'Prepare a chronological written complaint separating material facts from inferences.',
-          'Preserve General Diary / Daily Diary (GD/DD) entry receipts and postal proof of representation under §173(4).',
-          'Ensure applications under §175(3) BNSS strictly satisfy affidavit and prior-escalation requirements.'
+          'Do not transmit confidential, privileged, or sensitive case records until conflict checks are completed and a formal engagement is confirmed.',
+          'Information shared during a preliminary inquiry is retained only as reasonably required to manage communication or statutory record-keeping under Indian law.',
+          'You may request correction or deletion of preliminary contact details by writing to Jawaandjawaadvocates@gmail.com.'
         ]
       }
     ]
   },
-  'section-12a': {
-    eyebrow: 'Legal Update • Dispute Resolution',
-    title: 'Pre-Institution Mediation Under Section 12A of the Commercial Courts Act',
+  terms: {
+    eyebrow: 'Legal Notice • Website Governance',
+    title: 'Terms of Use',
     paragraphs: [
-      'Section 12A of the Commercial Courts Act, 2015 requires plaintiffs in commercial disputes of specified value to exhaust pre-institution mediation prior to instituting a suit, unless the suit contemplates urgent interim relief.',
-      'Indian courts examine the nature of the cause of action and pleaded chronology closely to verify whether the claimed urgency is genuine rather than a device to bypass statutory mediation.'
+      'By accessing and using this website of Jawa & Jawa, Advocates & Solicitors (jawaandjawa.com), you agree to the following terms governed by the laws of the Republic of India and the rules of the Bar Council of India.',
+      'All content, practice summaries, and informational legal updates on this website are provided strictly for general awareness and must not be relied upon as legal advice or as a substitute for formal counsel.'
     ],
     sections: [
       {
-        heading: 'Practical Takeaways',
+        heading: 'Conditions of Use',
         items: [
-          'Verify commercial dispute classification and pecuniary jurisdiction early.',
-          'Initiate mediation through the competent Legal Services Authority where no urgent interim order is sought.',
-          'Substantiate urgent interim injunction applications with clear, contemporaneous documentary records.'
-        ]
-      }
-    ]
-  },
-  'digital-evidence': {
-    eyebrow: 'Legal Update • Corporate & Risk',
-    title: 'Digital Evidence Admissibility & Cyber Risk Compliance Under the BSA',
-    paragraphs: [
-      'Technology-driven disputes, cybercrime complaints, and internal corporate investigations frequently turn on the integrity and admissibility of electronic records.',
-      'Under the Bharatiya Sakshya Adhiniyam (BSA), electronic evidence must be accompanied by an appropriate statutory certificate detailing device control, hash/integrity particulars, and manner of production.'
-    ],
-    sections: [
-      {
-        heading: 'Risk Mitigation Steps',
-        items: [
-          'Maintain unaltered logs, metadata, and original electronic storage devices.',
-          'Audit internal IT, privacy, and data-handling policies before incidents arise.',
-          'Pair contractual risk allocation with incident-response documentation protocols.'
-        ]
-      }
-    ]
-  },
-  'property-limitation': {
-    eyebrow: 'Legal Update • Civil & Property',
-    title: 'Early Assessment of Jurisdiction, Limitation & Enforceability in Property Disputes',
-    paragraphs: [
-      'Before initiating civil or property litigation, careful verification of territorial and pecuniary jurisdiction, statutory limitation periods, and maintainability avoids procedural dismissal and unnecessary delay.',
-      'Equally important is post-order enforceability: reliefs such as specific performance, declaration, partition, or possession recovery require aligned factual pleadings and verified title records.'
-    ],
-    sections: [
-      {
-        heading: 'Pre-Filing Assessment',
-        items: [
-          'Compile the complete chain of title deeds, mutation records, and possession evidence.',
-          'Evaluate interim injunction grounds to preserve status quo pending adjudication.',
-          'Assess negotiated family or commercial settlement options alongside formal litigation.'
+          'Accessing this website or contacting the chambers through listed links does not create an advocate-client relationship.',
+          'All text, brand marks, and materials on this website are the intellectual property of Jawa & Jawa, Advocates & Solicitors and may not be reproduced for commercial or promotional use without prior written consent.',
+          'Any disputes arising out of access to or use of this website shall be subject to the exclusive jurisdiction of competent courts in India.'
         ]
       }
     ]
@@ -334,13 +124,9 @@ const detailDialog = document.getElementById('detail-dialog');
 const detailEyebrow = document.getElementById('detail-dialog-eyebrow');
 const detailTitle = document.getElementById('detail-dialog-title');
 const detailBody = document.getElementById('detail-dialog-body');
-const detailCta = document.getElementById('detail-dialog-cta');
-const whatsappCta = document.getElementById('whatsapp-cta');
-const selectedTopicNote = document.getElementById('selected-topic-note');
-const topicPills = Array.from(document.querySelectorAll('.topic-pill'));
 
-function renderDialogContent(data, includePracticeCta) {
-  if (!detailDialog || !detailEyebrow || !detailTitle || !detailBody || !detailCta) return;
+function renderLegalDialog(data) {
+  if (!detailDialog || !detailEyebrow || !detailTitle || !detailBody) return;
 
   detailEyebrow.textContent = data.eyebrow;
   detailTitle.textContent = data.title;
@@ -368,127 +154,14 @@ function renderDialogContent(data, includePracticeCta) {
     detailBody.appendChild(ul);
   }
 
-  if (data.callout) {
-    const callout = document.createElement('p');
-    callout.className = 'dialog-callout';
-    callout.textContent = data.callout;
-    detailBody.appendChild(callout);
-  }
-
-  if (includePracticeCta && data.selectValue) {
-    detailCta.hidden = false;
-    detailCta.dataset.selectPractice = data.selectValue;
-  } else {
-    detailCta.hidden = true;
-    delete detailCta.dataset.selectPractice;
-  }
-
   detailDialog.showModal();
 }
-
-document.querySelectorAll('[data-practice]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const data = PRACTICE_DETAILS[btn.dataset.practice];
-    if (data) renderDialogContent(data, true);
-  });
-});
-
-const LEGAL_DOCS = {
-  privacy: {
-    eyebrow: 'Legal Notice • Data Protection',
-    title: 'Privacy Policy',
-    paragraphs: [
-      'Jawa & Jawa, Advocates & Solicitors respects the privacy of visitors to this website. This website operates strictly as an informational resource and does not use invasive tracking cookies or sell visitor information.',
-      'When you voluntarily contact our chambers via WhatsApp (+91 9034680524 / +91 9896124668), telephone, or email (Jawaandjawaadvocates@gmail.com), any contact particulars or brief matter summary you provide are used solely for conflict screening, responding to your consultation request, and coordinating appointments.'
-    ],
-    sections: [
-      {
-        heading: 'Key Privacy Practices',
-        items: [
-          'Do not transmit confidential, privileged, or sensitive case records until conflict checks are completed and a formal engagement is confirmed.',
-          'Information shared during a preliminary inquiry is retained only as reasonably required to manage communication or statutory record-keeping under Indian law.',
-          'You may request correction or deletion of preliminary contact details by writing to Jawaandjawaadvocates@gmail.com.'
-        ]
-      }
-    ]
-  },
-  terms: {
-    eyebrow: 'Legal Notice • Website Governance',
-    title: 'Terms of Use',
-    paragraphs: [
-      'By accessing and using this website of Jawa & Jawa, Advocates & Solicitors, you agree to the following terms governed by the laws of the Republic of India and the rules of the Bar Council of India.',
-      'All content, practice summaries, and informational legal updates on this website are provided strictly for general awareness and must not be relied upon as legal advice or as a substitute for formal counsel.'
-    ],
-    sections: [
-      {
-        heading: 'Conditions of Use',
-        items: [
-          'Accessing this website or contacting the chambers through listed links does not create an advocate-client relationship.',
-          'All text, brand marks, and materials on this website are the intellectual property of Jawa & Jawa, Advocates & Solicitors and may not be reproduced for commercial or promotional use without prior written consent.',
-          'Any disputes arising out of access to or use of this website shall be subject to the exclusive jurisdiction of competent courts in India.'
-        ]
-      }
-    ]
-  }
-};
-
-document.querySelectorAll('[data-insight]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const data = INSIGHT_DETAILS[btn.dataset.insight];
-    if (data) renderDialogContent(data, false);
-  });
-});
 
 document.querySelectorAll('[data-legal]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const data = LEGAL_DOCS[btn.dataset.legal];
-    if (data) renderDialogContent(data, false);
+    if (data) renderLegalDialog(data);
   });
-});
-
-function updateWhatsAppTopic(topicName) {
-  if (!topicName) return;
-
-  topicPills.forEach((pill) => {
-    const isMatch = pill.dataset.topic === topicName;
-    pill.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-  });
-
-  if (selectedTopicNote) {
-    selectedTopicNote.replaceChildren();
-    selectedTopicNote.append('Inquiry topic: ');
-    const strong = document.createElement('strong');
-    strong.textContent = topicName;
-    selectedTopicNote.appendChild(strong);
-  }
-
-  if (whatsappCta) {
-    const msg = `Hello, I would like to request a consultation with Jawa & Jawa Advocates regarding ${topicName}.`;
-    whatsappCta.href = `https://wa.me/919034680524?text=${encodeURIComponent(msg)}`;
-  }
-}
-
-topicPills.forEach((pill) => {
-  pill.addEventListener('click', () => {
-    updateWhatsAppTopic(pill.dataset.topic);
-  });
-});
-
-document.addEventListener('click', (event) => {
-  const trigger = event.target.closest('[data-select-practice]');
-  if (!trigger) return;
-  const practiceName = trigger.dataset.selectPractice;
-  const wasInDialog = Boolean(detailDialog?.open);
-  if (wasInDialog) {
-    detailDialog.close();
-  }
-  updateWhatsAppTopic(practiceName);
-  if (wasInDialog) {
-    requestAnimationFrame(() => {
-      document.getElementById('contact')?.scrollIntoView();
-      whatsappCta?.focus({ preventScroll: true });
-    });
-  }
 });
 
 document.querySelectorAll('[data-open-dialog]').forEach((btn) => {
@@ -527,27 +200,109 @@ document.querySelectorAll('dialog').forEach((dialog) => {
 });
 
 /* ==========================================================================
-   3. Insights Category Filter
+   3. Contact Page: WhatsApp Topic Selector (+ ?topic= URL preselection)
+   ========================================================================== */
+const whatsappCta = document.getElementById('whatsapp-cta');
+const selectedTopicNote = document.getElementById('selected-topic-note');
+const topicPills = Array.from(document.querySelectorAll('.topic-pill'));
+
+function updateWhatsAppTopic(topicName) {
+  if (!topicName) return;
+
+  topicPills.forEach((pill) => {
+    const isMatch = pill.dataset.topic === topicName;
+    pill.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+  });
+
+  if (selectedTopicNote) {
+    selectedTopicNote.replaceChildren();
+    selectedTopicNote.append('Inquiry topic: ');
+    const strong = document.createElement('strong');
+    strong.textContent = topicName;
+    selectedTopicNote.appendChild(strong);
+  }
+
+  if (whatsappCta) {
+    const msg = `Hello, I would like to request a consultation with Jawa & Jawa Advocates regarding ${topicName}.`;
+    whatsappCta.href = `https://wa.me/919034680524?text=${encodeURIComponent(msg)}`;
+  }
+}
+
+if (topicPills.length > 0) {
+  topicPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      updateWhatsAppTopic(pill.dataset.topic);
+    });
+  });
+
+  const urlTopic = new URLSearchParams(window.location.search).get('topic');
+  if (urlTopic) {
+    updateWhatsAppTopic(urlTopic);
+  }
+}
+
+/* ==========================================================================
+   4. Insights Page: Category Filter + Live Keyword Search
    ========================================================================== */
 const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
 const insightCards = Array.from(document.querySelectorAll('#insights-list .insight-card'));
+const searchInput = document.getElementById('insight-search');
+const insightsStatus = document.getElementById('insights-status');
+const emptyState = document.getElementById('insights-empty');
+const resetFiltersBtn = document.getElementById('reset-insights-btn');
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const category = btn.dataset.filter;
-    filterButtons.forEach((b) => {
-      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-    });
+if (insightCards.length > 0 && (filterButtons.length > 0 || searchInput)) {
+  let activeCategory = 'all';
+
+  const applyInsightFilters = () => {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
 
     insightCards.forEach((card) => {
-      const match = category === 'all' || card.dataset.category === category;
-      card.hidden = !match;
+      const catMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+      const haystack = (card.dataset.keywords || card.textContent || '').toLowerCase();
+      const queryMatch = !query || haystack.includes(query);
+      const show = catMatch && queryMatch;
+      card.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+    if (insightsStatus) {
+      insightsStatus.textContent =
+        visibleCount === insightCards.length
+          ? `Showing all ${visibleCount} legal updates`
+          : `Showing ${visibleCount} of ${insightCards.length} legal updates`;
+    }
+  };
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.filter || 'all';
+      filterButtons.forEach((b) => {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      applyInsightFilters();
     });
   });
-});
+
+  searchInput?.addEventListener('input', applyInsightFilters);
+
+  resetFiltersBtn?.addEventListener('click', () => {
+    activeCategory = 'all';
+    if (searchInput) searchInput.value = '';
+    filterButtons.forEach((b) => {
+      b.setAttribute('aria-pressed', b.dataset.filter === 'all' ? 'true' : 'false');
+    });
+    applyInsightFilters();
+    searchInput?.focus();
+  });
+}
 
 /* ==========================================================================
-   4. Accessible Hero Carousel (Scroll Snap + Looping + Status Announcements)
+   5. Accessible Hero Carousel (Scroll Snap + Looping + Status Announcements)
    ========================================================================== */
 function initCarousel(carousel) {
   const track = carousel.querySelector('.carousel-track');
@@ -566,7 +321,6 @@ function initCarousel(carousel) {
     track.style.setProperty('--children-count', String(count));
   }
 
-  // Build marker buttons from slide metadata
   const markers = slides.map((slide, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -771,7 +525,6 @@ function initCarousel(carousel) {
     track.addEventListener('scrollend', handleSettle);
   }
 
-  // Silent initial state sync: measure Slide 1 before parking Slide 4 to order: -1
   current = getNearestDomIndex();
   lastSettled = current;
   updateMarkers(current);
