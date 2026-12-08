@@ -2261,7 +2261,7 @@
   .site-footer {
     background-color: var(--color-stone);
     color: var(--color-slate);
-    padding-block: 3.5rem 2rem;
+    padding-block: 3.5rem 4.75rem;
     border-block-start: 2px solid var(--color-gold);
   }
 
@@ -2554,6 +2554,41 @@
     border-radius: var(--radius-sm);
     background-color: var(--color-ivory);
     color: var(--color-ink);
+  }
+
+  /* Permanent Floating Direct WhatsApp Logo */
+  .wa-widget {
+    position: fixed;
+    inset-block-end: 1.35rem;
+    inset-inline-end: 1.35rem;
+    z-index: 60;
+  }
+
+  .wa-fab {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 54px;
+    block-size: 54px;
+    padding: 0;
+    border-radius: 50%;
+    border: 2px solid var(--color-white);
+    background-color: #1b7f48;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 10px 26px -4px rgb(92 19 36 / 0.35);
+    cursor: pointer;
+    transition: transform 0.16s ease, background-color 0.16s ease;
+  }
+
+  .wa-fab:hover {
+    background-color: #16683b;
+    color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wa-fab:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
   }
 
   @media (forced-colors: active) {
