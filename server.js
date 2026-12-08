@@ -27,7 +27,7 @@ function sendFile(res, filePath, statusCode = 200) {
     'Content-Type': MIME_TYPES[ext] || 'application/octet-stream'
   };
   if (isAsset) {
-    headers['Cache-Control'] = 'public, max-age=3600';
+    headers['Cache-Control'] = ext === '.css' || ext === '.js' ? 'no-cache, must-revalidate' : 'public, max-age=300';
   }
   res.writeHead(statusCode, headers);
   fs.createReadStream(filePath).pipe(res);

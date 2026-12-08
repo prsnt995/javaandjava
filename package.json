@@ -4,6 +4,7 @@
   "private": true,
   "description": "Website for Jawa & Jawa, Advocates & Solicitors",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   }
 }

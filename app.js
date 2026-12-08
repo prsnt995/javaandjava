@@ -10,14 +10,17 @@ const header = document.getElementById('site-header');
 const headerInner = document.getElementById('header-inner');
 const siteMenu = document.getElementById('site-menu');
 let lastCollapsedWidth = 0;
+let isSyncingNav = false;
 
 function syncNavigationLayout() {
-  if (!header || !headerInner || !siteMenu) return;
+  if (!header || !headerInner || !siteMenu || isSyncingNav) return;
 
+  isSyncingNav = true;
   const isCurrentlyWide = header.classList.contains('is-wide');
   const currentWidth = headerInner.clientWidth;
 
-  if (!isCurrentlyWide && currentWidth <= lastCollapsedWidth) {
+  if (!isCurrentlyWide && currentWidth <= lastCollapsedWidth && currentWidth < 540) {
+    isSyncingNav = false;
     return;
   }
 
@@ -26,17 +29,21 @@ function syncNavigationLayout() {
     (siteMenu.matches(':popover-open') || siteMenu.classList.contains(':popover-open'));
 
   header.classList.add('is-measuring');
+  header.classList.remove('is-stacked');
   header.classList.add('is-wide');
   siteMenu.removeAttribute('popover');
 
-  const fitsWide = headerInner.scrollWidth <= headerInner.clientWidth;
+  const fitsSingleRow = headerInner.scrollWidth <= headerInner.clientWidth;
 
-  if (fitsWide) {
+  if (fitsSingleRow) {
+    lastCollapsedWidth = 0;
+  } else if (currentWidth >= 540) {
+    header.classList.add('is-stacked');
     lastCollapsedWidth = 0;
   } else {
     header.classList.remove('is-wide');
     siteMenu.setAttribute('popover', 'auto');
-    lastCollapsedWidth = headerInner.clientWidth;
+    lastCollapsedWidth = currentWidth;
     if (wasOpen && typeof siteMenu.showPopover === 'function') {
       try {
         siteMenu.showPopover();
@@ -48,16 +55,20 @@ function syncNavigationLayout() {
 
   requestAnimationFrame(() => {
     header.classList.remove('is-measuring');
+    isSyncingNav = false;
   });
 }
 
 if (header && headerInner && siteMenu) {
   syncNavigationLayout();
 
+  if (document.fonts && typeof document.fonts.ready?.then === 'function') {
+    document.fonts.ready.then(() => syncNavigationLayout());
+  }
+
   if (typeof ResizeObserver !== 'undefined') {
     const navObserver = new ResizeObserver(() => syncNavigationLayout());
-    navObserver.observe(header);
-    navObserver.observe(siteMenu);
+    navObserver.observe(headerInner);
   } else {
     window.addEventListener('resize', syncNavigationLayout);
   }
@@ -114,6 +125,24 @@ const LEGAL_DOCS = {
           'Accessing this website or contacting the chambers through listed links does not create an advocate-client relationship.',
           'All text, brand marks, and materials on this website are the intellectual property of Jawa & Jawa, Advocates & Solicitors and may not be reproduced for commercial or promotional use without prior written consent.',
           'Any disputes arising out of access to or use of this website shall be subject to the exclusive jurisdiction of competent courts in India.'
+        ]
+      }
+    ]
+  },
+  disclaimer: {
+    eyebrow: 'Legal Notice • General Disclaimer',
+    title: 'Disclaimer',
+    paragraphs: [
+      'The contents of this website (jawaandjawa.com) are provided strictly for general informational purposes regarding Jawa & Jawa, Advocates & Solicitors, its chambers leadership, and practice areas.',
+      'Nothing on this website constitutes formal legal advice, a legal opinion, or an assurance regarding the outcome of any matter.'
+    ],
+    sections: [
+      {
+        heading: 'Important Notice for Visitors',
+        items: [
+          'Viewing this website or initiating an inquiry via WhatsApp, phone, or email does not create an advocate-client relationship.',
+          'Please refrain from sending confidential, privileged, or sensitive case records until conflict clearance and formal engagement are confirmed.',
+          'Legal outcomes depend on the specific facts, statutory framework, and competent forum of each matter.'
         ]
       }
     ]
@@ -239,6 +268,25 @@ if (topicPills.length > 0) {
   if (urlTopic) {
     updateWhatsAppTopic(urlTopic);
   }
+}
+
+/* ==========================================================================
+   3b. Top-Right Book an Appointment Dialog
+   ========================================================================== */
+const apptTopic = document.getElementById('appt-topic');
+const apptDate = document.getElementById('appt-date');
+const apptWaBtn = document.getElementById('appt-whatsapp-btn');
+
+if (apptTopic && apptWaBtn) {
+  const syncApptLink = () => {
+    const topic = apptTopic.value || 'General Legal Consultation';
+    const dateVal = apptDate?.value ? ` (Preferred date: ${apptDate.value})` : '';
+    const msg = `Hello, I would like to book an appointment with Jawa & Jawa regarding ${topic}${dateVal}.`;
+    apptWaBtn.href = `https://wa.me/919034680524?text=${encodeURIComponent(msg)}`;
+  };
+  apptTopic.addEventListener('change', syncApptLink);
+  apptDate?.addEventListener('input', syncApptLink);
+  syncApptLink();
 }
 
 /* ==========================================================================
@@ -540,4 +588,21 @@ document.querySelectorAll('.carousel').forEach(initCarousel);
 const yearSpan = document.getElementById('copyright-year');
 if (yearSpan) {
   yearSpan.textContent = String(new Date().getFullYear());
+}
+
+/* ==========================================================================
+   6. Scroll Up/Down Reveal for Sections Below the Front Logo Stage
+   ========================================================================== */
+const scrollSections = Array.from(document.querySelectorAll('.scroll-reveal'));
+if (scrollSections.length > 0 && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('has-scroll-reveal');
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-inview', entry.isIntersecting);
+      });
+    },
+    { threshold: 0, rootMargin: '80px 0px 80px 0px' }
+  );
+  scrollSections.forEach((section) => sectionObserver.observe(section));
 }
